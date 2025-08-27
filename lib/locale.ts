@@ -30,7 +30,7 @@ import { localeConfig } from '@/config/locale'
 
 export async function getEnvironmentLocale(): Promise<string> {
     const fallbackLocale = localeConfig.defaultLang
-    const acceptLanguage = headers().get('accept-language')
+    const acceptLanguage = (await headers()).get('accept-language')
 
     let browserLanguage = acceptLanguage?.split(',')[0].split('-')[0]
 
@@ -38,7 +38,7 @@ export async function getEnvironmentLocale(): Promise<string> {
         browserLanguage = fallbackLocale
     }
 
-    const locale = cookies().get('locale')?.value || browserLanguage
+    const locale = (await cookies()).get('locale')?.value || browserLanguage
 
     return locale || fallbackLocale
 }
@@ -48,5 +48,5 @@ export const setLocaleCookie = async (locale: string) => {
         throw new Error(`Unsupported locale: ${locale}`)
     }
 
-    cookies().set('locale', locale)
+    ;(await cookies()).set('locale', locale)
 }

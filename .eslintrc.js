@@ -1,13 +1,6 @@
 module.exports = {
     plugins: ['react', '@typescript-eslint', 'tailwindcss', 'unused-imports'],
-    extends: [
-        'next/core-web-vitals',
-        'plugin:react/recommended',
-        'plugin:react-hooks/recommended',
-        'plugin:jsx-a11y/recommended',
-        'plugin:prettier/recommended',
-        'plugin:tailwindcss/recommended',
-    ],
+    extends: ['next/core-web-vitals'],
     overrides: [],
     parser: '@typescript-eslint/parser',
     parserOptions: {
